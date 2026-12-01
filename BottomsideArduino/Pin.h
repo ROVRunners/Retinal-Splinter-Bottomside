@@ -20,7 +20,11 @@ class Pin {
     // The Constructor: Initializes the object's properties
     Pin(int _pin, uint8_t mode, int type);
     virtual void setup() = 0;
+    virtual void drive(int _power, int _direction);
     void setType(int _type);
+    virtual void write(int _value);
+    virtual void read(int _value);
+
 
 
 };
