@@ -9,19 +9,19 @@
 class Thruster : public Pin {
   private:
     Servo myServo;
-    int power;
-    int direction;
-    int val;
 
   public:
-    Thruster(int _pin, uint8_t mode, int type) : Pin(_pin, mode, type){
+    Thruster(int _pin, int _type) : Pin(_pin, _type){
 
     }
     void thrusterSetup();
     virtual void setup() {
       thrusterSetup();
     }
-    void drive(int _power, int _direction);
+    void drive(int value);
+    virtual void write(int value) {
+      drive( value);
+    }
     void stop();
 };
 
