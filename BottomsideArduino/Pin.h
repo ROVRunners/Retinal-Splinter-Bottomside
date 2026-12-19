@@ -8,15 +8,19 @@ class Pin {
 
     int pinID;          // Private variable for the LED pin
     int commType;
-    uint8_t commMode;
+    int value;
+    int objectType;
 
   public:
     // The Constructor: Initializes the object's properties
     Pin(int _pin, int _type);
-    virtual void setup() = 0;
-    void setType(int _type);
-    virtual void write(int _value);
-    virtual int read();
+    virtual void setup();
+    void changeType(int _type);
+    virtual void set(int _commType, int _value);
+    int getValue();
+    virtual void write();
+    int getObjectType();
+    int read();
 
 
 

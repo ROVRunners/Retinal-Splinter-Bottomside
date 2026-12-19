@@ -18,10 +18,11 @@ class Thruster : public Pin {
     virtual void setup() {
       thrusterSetup();
     }
-    void drive(int value);
-    virtual void write(int value) {
-      drive( value);
+    void drive();
+    virtual void write() {
+      drive();
     }
+    void thrusterSet();
     void stop();
 };
 
